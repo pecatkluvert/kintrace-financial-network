@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#111e35">
+<title>Kintrace · Financial Network Explorer</title>
+<link rel="icon" href="mark.svg">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.mjs"></script>
+</head>
+<body>
+<header>
+  <div class="brand"><img src="mark.svg" alt="">Kintrace</div>
+  <span class="bar"></span>
+  <div class="casebox">
+    <button id="cases" aria-label="Choose investigation scenario" title="Investigation scenarios" aria-expanded="false"><i data-icon="folder"></i><span></span><i data-icon="down"></i></button>
+    <section class="popover" id="caseMenu" hidden></section>
+  </div>
+  <div class="searchbox">
+    <i data-icon="search"></i><input type="search" id="search" placeholder="Search entities…" aria-label="Search entities" autocomplete="off" spellcheck="false" aria-controls="results"><kbd>/</kbd>
+    <section class="popover" id="results" hidden></section>
+  </div>
+  <button id="mobileSearch" class="iconbtn" aria-label="Search entities"><i data-icon="search"></i></button>
+  <button id="history" title="Investigation trail" aria-label="Investigation trail"><i data-icon="history"></i><span>Investigation trail</span><b id="trailCount" hidden></b></button>
+  <button id="help" title="Guide and scenario task" aria-label="Guide and scenario task" class="iconbtn"><i data-icon="help" data-size="21"></i></button>
+</header>
+<div id="toolbar">
+  <div class="layer-label"><i data-icon="layers"></i>Layers</div>
+  <button id="mobileLayers" class="standard" aria-expanded="false"><i data-icon="layers"></i>Layers<i data-icon="down" data-size="15"></i></button>
+  <div id="layers"></div><span class="bar"></span>
+  <div class="filterbox">
+    <button class="standard" id="filters" aria-expanded="false" aria-label="Filters"><i data-icon="filters"></i><span>Filters</span><b hidden></b></button>
+    <form class="popover" id="filterForm" hidden>
+      <div class="sectionTitle"><h2>Transaction filters</h2><button type="button" class="iconbtn" data-act="dismiss" aria-label="Close filters"><i data-icon="close"></i></button></div>
+      <p class="muted">Filters apply to individual payments before totals are calculated. Other layers stay visible.</p>
+      <fieldset><legend>Amount (AUD)</legend>
+        <label>Minimum<input type="number" min="0" step="0.01" name="min" placeholder="0"></label>
+        <label>Maximum<input type="number" min="0" step="0.01" name="max" placeholder="No limit"></label>
+      </fieldset>
+      <fieldset><legend>Payment date</legend>
+        <label>From<input type="date" name="from"></label>
+        <label>To<input type="date" name="to"></label>
+      </fieldset>
+      <p id="filterError" class="error" role="alert"></p>
+      <div class="actions"><button type="button" class="textbtn" data-act="resetFilters">Reset</button><button class="primary">Apply filters</button></div>
+    </form>
+  </div>
+  <div class="views"><button aria-label="Graph view" title="Graph view" id="graphBtn"><i data-icon="graph"></i><span>Graph</span></button><button aria-label="Table view" title="Table view" id="tableBtn"><i data-icon="table"></i><span>Table</span></button></div>
+  <button class="primary" id="traceBtn"><i data-icon="path"></i>Trace path</button>
+</div>
+<main>
+  <section id="workspace" aria-label="Network workspace">
+    <div id="status"></div>
+    <div id="graphTools" class="float">
+      <button id="labels" title="Show or hide relationship labels" aria-label="Relationship labels">Aa</button>
+      <span class="bar"></span>
+      <button id="expand" title="Expand graph" aria-label="Expand graph"><i data-icon="expand"></i></button>
+    </div>
+    <div id="context"></div>
+    <div id="stage">
+      <svg id="graph" role="group" aria-label="Financial relationship network"></svg>
+      <div class="empty" hidden></div>
+    </div>
+    <div id="table" hidden></div>
+    <div id="legend" class="float"></div>
+    <button id="miniLegend" class="float" aria-label="Legend"><i data-icon="legend"></i>Legend</button>
+    <div id="zoom" class="float">
+      <button id="minus" title="Zoom out" aria-label="Zoom out"><i data-icon="minus"></i></button>
+      <button id="percent" title="Reset zoom" aria-label="Reset zoom"></button>
+      <button id="plus" title="Zoom in" aria-label="Zoom in"><i data-icon="plus"></i></button>
+      <span class="bar"></span>
+      <button id="fit" title="Fit network to view" aria-label="Fit network to view"><i data-icon="fit"></i></button>
+    </div>
+  </section>
+  <aside id="inspector" aria-label="Details"></aside>
+</main>
+<dialog id="modal" aria-labelledby="dialogTitle"></dialog>
+<div id="toast" role="status" hidden></div>
+</body>
+</html>
